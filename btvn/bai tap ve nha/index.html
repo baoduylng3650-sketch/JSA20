@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài tập CSS Grid Layout</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="page-header">
+    <h1>Câu 1: Tạo grid layout đáp ứng các yêu cầu giống ảnh sau:</h1>
+  </header>
+
+  <main class="layout">
+    <section class="preview-card" aria-label="Kết quả Grid Layout">
+      <div class="grid-demo">
+        <div class="grid-item item-1">Item 1</div>
+        <div class="grid-item item-2">Item 2</div>
+        <div class="grid-item item-3">Item 3</div>
+      </div>
+    </section>
+
+    <section class="instructions">
+      <article class="info-card">
+        <h2>Grid container:</h2>
+        <p>
+          Sử dụng <code>display: grid</code> để style cho container<br>
+          Tạo bố cục 3 cột với các cột có chiều rộng bằng nhau.<br>
+          Thêm khoảng cách 20px
+        </p>
+      </article>
+
+      <article class="info-card">
+        <h2>Grid items:</h2>
+        <p>
+          Đặt item đầu tiên trải rộng qua hai cột đầu tiên.<br>
+          Đặt item thứ hai vào cột thứ ba.<br>
+          Đặt item thứ ba trải rộng qua cả ba cột ở hàng hai.
+        </p>
+      </article>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

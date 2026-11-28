@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Web</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      padding: 22px 24px 90px;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #171717;
+      background: #f5f3f0;
+    }
+    .shop-page {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 16px;
+      box-shadow: 0 3px 12px rgba(0,0,0,.08);
+    }
+    .page-title { font-size: clamp(25px, 3vw, 36px); margin-bottom: 8px; }
+    .intro, .sub-intro { font-size: clamp(17px, 2vw, 21px); line-height: 1.45; }
+    .sub-intro { margin-top: 8px; }
+    .banner {
+      height: 86px;
+      margin: 12px 0 28px;
+      background:
+        radial-gradient(ellipse at 25% 45%, rgba(180,180,180,.45), transparent 40%),
+        radial-gradient(ellipse at 75% 55%, rgba(210,205,205,.65), transparent 45%),
+        linear-gradient(110deg, #f1f1f1, #fafafa, #ededed);
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 18px 14px;
+      max-width: 940px;
+      margin: 0 auto 34px;
+    }
+    .product-card {
+      min-width: 0;
+      padding: 8px 7px 10px;
+      text-align: center;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-3px);
+      border-color: #e6e0ef;
+      box-shadow: 0 5px 15px rgba(0,0,0,.08);
+    }
+    .product-image {
+      display: block;
+      width: 100%;
+      height: 118px;
+      object-fit: contain;
+      margin-bottom: 8px;
+      background: #fff;
+    }
+    .product-name {
+      min-height: 34px;
+      font-size: 12px;
+      line-height: 1.35;
+      font-weight: 600;
+    }
+    .product-price { margin: 5px 0 9px; font-size: 12px; color: #555; }
+    .add-button {
+      width: 100%;
+      max-width: 120px;
+      padding: 6px 4px;
+      border: 1px solid #888;
+      background: #fff;
+      color: #222;
+      font-size: 10px;
+      cursor: pointer;
+      transition: background .2s, color .2s;
+    }
+    .add-button:hover { background: #7549c4; color: #fff; border-color: #7549c4; }
+    .bottom-banner { margin: 28px 0 0; }
+    .cart-status {
+      position: fixed;
+      right: 22px;
+      top: 18px;
+      z-index: 5;
+      padding: 12px 17px;
+      border-radius: 24px;
+      background: #fff;
+      box-shadow: 0 3px 14px rgba(0,0,0,.14);
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      z-index: 10;
+      transform: translate(-50%, 20px);
+      padding: 12px 18px;
+      border-radius: 24px;
+      background: #29213a;
+      color: #fff;
+      opacity: 0;
+      pointer-events: none;
+      transition: .25s ease;
+      font-size: 14px;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    @media (max-width: 760px) {
+      body { padding: 8px 4px 28px; }
+      .shop-page { padding: 18px 16px; border-radius: 13px; }
+      .product-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px 5px; }
+      .product-image { height: 80px; }
+      .product-name, .product-price { font-size: 9px; }
+      .product-name { min-height: 38px; }
+      .add-button { font-size: 8px; padding: 5px 2px; }
+      .banner { height: 70px; margin-bottom: 18px; }
+      .cart-status { top: 12px; right: 12px; font-size: 12px; padding: 9px 12px; }
+    }
+    @media (max-width: 430px) {
+      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+      .product-image { height: 125px; }
+      .product-name, .product-price { font-size: 12px; }
+      .add-button { font-size: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="cart-status" aria-live="polite">Giỏ hàng: <span id="cart-count">0</span></div>
+
+  <main class="shop-page">
+    <h1 class="page-title">2. Xây dựng trang shopping web</h1>
+    <p class="intro">Thiết kế một bố cục trang web mua sắm đáp ứng sử dụng CSS Grid</p>
+    <p class="sub-intro">Trang web sẽ trưng bày nhiều sản phẩm với một bố cục hấp dẫn và linh hoạt</p>
+
+    <div class="banner" aria-label="Banner quảng cáo"></div>
+
+    <section class="product-grid" id="product-grid" aria-label="Danh sách sản phẩm">
+      <article class="product-card">
+        <img class="product-image" src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=400&q=80" alt="Ba lô">
+        <h2 class="product-name">Ba lô du lịch tiện dụng</h2>
+        <p class="product-price">Giá: 379.000đ</p>
+        <button class="add-button" data-name="Ba lô du lịch tiện dụng">ADD TO CART</button>
+      </article>
+      <article class="product-card">
+        <img class="product-image" src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=400&q=80" alt="Áo thun">
+        <h2 class="product-name">Áo thun trắng basic</h2>
+        <p class="product-price">Giá: 229.000đ</p>
+        <button class="add-button" data-name="Áo thun trắng basic">ADD TO CART</button>
+      </article>
+      <article class="product-card">
+        <img class="product-image" src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=400&q=80" alt="Áo khoác">
+        <h2 class="product-name">Áo khoác thời trang</h2>
+        <p class="product-price">Giá: 599.000đ</p>
+        <button class="add-button" data-name="Áo khoác thời trang">ADD TO CART</button>
+      </article>
+      <article class="product-card">
+        <img class="product-image" src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=400&q=80" alt="Trang phục">
+        <h2 class="product-name">Áo kiểu năng động</h2>
+        <p class="product-price">Giá: 315.000đ</p>
+        <button class="add-button" data-name="Áo kiểu năng động">ADD TO CART</button>
+      </article>
+      <article class="product-card">
+        <img class="product-image" src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=400&q=80" alt="Trang sức">
+        <h2 class="product-name">Dây chuyền thanh lịch</h2>
+        <p class="product-price">Giá: 450.000đ</p>
+        <button class="add-button" data-name="Dây chuyền thanh lịch">ADD TO CART</button>
+      </article>
+      <article class="product-card">
+        <img class="product-image" src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=400&q=80" alt="Nhẫn">
+        <h2 class="product-name">Nhẫn đính đá</h2>
+        <p class="product-price">Giá: 520.000đ</p>
+        <button class="add-button" data-name="Nhẫn đính đá">ADD TO CART</button>
+      </article>
+      <article class="product-card">
+        <img class="product-image" src="https://images.unsplash.com/photo-1602751584552-8ba73a3f7f6b?auto=format&fit=crop&w=400&q=80" alt="Đồng hồ">
+        <h2 class="product-name">Phụ kiện trang sức</h2>
+        <p class="product-price">Giá: 280.000đ</p>
+        <button class="add-button" data-name="Phụ kiện trang sức">ADD TO CART</button>
+      </article>
+      <article class="product-card">
+        <img class="product-image" src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=400&q=80" alt="Đồng hồ đeo tay">
+        <h2 class="product-name">Đồng hồ tối giản</h2>
+        <p class="product-price">Giá: 890.000đ</p>
+        <button class="add-button" data-name="Đồng hồ tối giản">ADD TO CART</button>
+      </article>
+      <article class="product-card">
+        <img class="product-image" src="https://images.unsplash.com/photo-1504198453319-5ce911bafcde?auto=format&fit=crop&w=400&q=80" alt="Phụ kiện công nghệ">
+        <h2 class="product-name">Phụ kiện công nghệ</h2>
+        <p class="product-price">Giá: 690.000đ</p>
+        <button class="add-button" data-name="Phụ kiện công nghệ">ADD TO CART</button>
+      </article>
+      <article class="product-card">
+        <img class="product-image" src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?auto=format&fit=crop&w=400&q=80" alt="Sản phẩm điện tử">
+        <h2 class="product-name">Thiết bị lưu trữ</h2>
+        <p class="product-price">Giá: 350.000đ</p>
+        <button class="add-button" data-name="Thiết bị lưu trữ">ADD TO CART</button>
+      </article>
+    </section>
+
+    <div class="banner bottom-banner" aria-label="Banner quảng cáo cuối trang"></div>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
